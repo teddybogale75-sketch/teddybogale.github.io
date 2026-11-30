@@ -1,0 +1,390 @@
+<title>Tewodros Bogale Yimer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: left-aligned single column. Hero pairs the introduction with a small diagram of the network I run; facts follow as a spec strip, then experience, systems, skills, education, contact. */
+:root {
+  --bg: #F2F5F8;
+  --surface: #FFFFFF;
+  --fg: #14212E;
+  --muted: #4C5D6D;
+  --line: #CBD5DF;
+  --accent: #1B5FB4;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #E3EDF9;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1620;
+    --surface: #152130;
+    --fg: #E6EDF4;
+    --muted: #9AABBB;
+    --line: #2A3B4D;
+    --accent: #6FA8F0;
+    --accent-fg: #0E1620;
+    --accent-soft: #1B2C42;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1620;
+  --surface: #152130;
+  --fg: #E6EDF4;
+  --muted: #9AABBB;
+  --line: #2A3B4D;
+  --accent: #6FA8F0;
+  --accent-fg: #0E1620;
+  --accent-soft: #1B2C42;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1040px; margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* top bar */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.bar .mark { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; color: var(--fg); text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.bar nav a { font-size: 0.92rem; color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--accent); text-decoration: underline; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 56px; align-items: center; padding-block: 56px 48px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.hero h1 { font-size: clamp(2.3rem, 6.5vw, 3.9rem); font-weight: 800; letter-spacing: -0.02em; }
+.hero .role { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--muted); margin-top: 14px; }
+.hero .lede { max-width: 60ch; margin-top: 22px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1.5px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:hover { filter: brightness(1.08); }
+
+.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 12px; min-width: 0; }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em; color: var(--muted); padding: 10px 2px 4px; }
+.node { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+.node.core { fill: var(--accent-soft); stroke: var(--accent); }
+.link { stroke: var(--line); stroke-width: 1.4; fill: none; }
+.nt { font-family: var(--font-mono); font-size: 11px; fill: var(--fg); text-anchor: middle; dominant-baseline: central; }
+
+/* spec strip */
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-block: 1px solid var(--line); }
+.spec { padding: 22px 20px 22px 0; min-width: 0; }
+.spec + .spec { padding-left: 20px; border-left: 1px solid var(--line); }
+.spec b { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.spec span { display: block; font-size: 0.88rem; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+@media (max-width: 600px) {
+  .spec + .spec { border-left: 0; padding-left: 0; }
+  .spec { border-top: 1px solid var(--line); }
+  .spec:first-child { border-top: 0; }
+}
+
+/* sections */
+section { padding-top: 64px; scroll-margin-top: 16px; }
+.sec-head { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+section h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 28px; }
+
+.about-text { display: grid; gap: 16px; max-width: 68ch; }
+
+.role-row { display: grid; gap: 20px 40px; padding-block: 8px 0; }
+@media (min-width: 780px) { .role-row { grid-template-columns: 250px 1fr; } }
+.role-meta { min-width: 0; }
+.role-meta h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.role-meta .org { color: var(--muted); margin-top: 6px; }
+.role-meta .when { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); margin-top: 10px; }
+.bullets { display: grid; gap: 12px; min-width: 0; }
+.bullets li { position: relative; padding-left: 20px; max-width: 70ch; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
+
+.systems { border-top: 1px solid var(--line); }
+.systems li { display: grid; gap: 4px 32px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+@media (min-width: 680px) { .systems li { grid-template-columns: 300px 1fr; } }
+.systems strong { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; }
+.systems span { color: var(--muted); }
+.note { margin-top: 20px; color: var(--muted); max-width: 70ch; }
+
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 40px; }
+.skill-group { min-width: 0; }
+.skill-group h3 { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font-size: 0.9rem; padding: 4px 11px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; }
+
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 56px 56px; }
+.two-col > div { min-width: 0; }
+.two-col h2 { margin-bottom: 20px; }
+.edu li { padding-block: 14px; border-top: 1px solid var(--line); }
+.edu li:last-child { border-bottom: 1px solid var(--line); }
+.edu strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.edu span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 2px; }
+.edu em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-top: 6px; }
+.certs li { padding-block: 9px; border-top: 1px solid var(--line); font-size: 0.97rem; }
+.certs li:last-child { border-bottom: 1px solid var(--line); }
+.certs small { color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; margin-left: 6px; }
+
+/* contact */
+.contact { margin-top: 64px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(24px, 5vw, 44px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 48px; }
+.contact h2 { margin-bottom: 14px; }
+.contact p { color: var(--muted); max-width: 52ch; }
+.contact dl { display: grid; gap: 16px; margin: 0; min-width: 0; }
+.contact dt { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.contact dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.copy-row code { font-family: var(--font-mono); font-size: 0.95rem; }
+.copy { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.copy:hover { background: var(--accent-soft); }
+
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.86rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="mark" href="#top">TEWODROS BOGALE YIMER</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#systems">Systems</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Kombolcha, Ethiopia</p>
+        <h1>Tewodros Bogale Yimer</h1>
+        <p class="role">IT infrastructure, network and systems administration, ICT leadership</p>
+        <p class="lede">I have spent 17 years at Kombolcha Polytechnic College running the networks, servers, data center and computer laboratories that a large technical college depends on, while teaching, leading the ICT department and supporting ISO 9001:2015 quality management.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn ghost" href="https://linkedin.com/in/tewodros-bogale-4911a8196/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="figure" style="margin:0">
+        <svg viewBox="0 0 360 302" role="img" aria-label="Diagram of the campus network: data center, firewalls and access controllers, core switches, access switches, and computer laboratories.">
+          <g class="link">
+            <path d="M180 46V72"/>
+            <path d="M180 108V134"/>
+            <path d="M180 170L58 196"/>
+            <path d="M180 170V196"/>
+            <path d="M180 170L302 196"/>
+            <path d="M58 232V258"/>
+            <path d="M180 232V258"/>
+            <path d="M302 232V258"/>
+          </g>
+          <rect class="node" x="90" y="10" width="180" height="36" rx="5"/>
+          <text class="nt" x="180" y="28">Data center</text>
+          <rect class="node" x="80" y="72" width="200" height="36" rx="5"/>
+          <text class="nt" x="180" y="90">Firewalls, access controllers</text>
+          <rect class="node core" x="80" y="134" width="200" height="36" rx="5"/>
+          <text class="nt" x="180" y="152">Core switches</text>
+          <rect class="node" x="10" y="196" width="96" height="36" rx="5"/>
+          <text class="nt" x="58" y="214">Access switch</text>
+          <rect class="node" x="132" y="196" width="96" height="36" rx="5"/>
+          <text class="nt" x="180" y="214">Access switch</text>
+          <rect class="node" x="254" y="196" width="96" height="36" rx="5"/>
+          <text class="nt" x="302" y="214">Access switch</text>
+          <rect class="node" x="10" y="258" width="340" height="34" rx="5"/>
+          <text class="nt" x="180" y="275">12 labs, 2,000+ devices</text>
+        </svg>
+        <figcaption>The campus network at Kombolcha Polytechnic College, simplified.</figcaption>
+      </figure>
+    </div>
+
+    <div class="specs" role="list">
+      <div class="spec" role="listitem"><b>17 years</b><span>at Kombolcha Polytechnic College, since November 2009</span></div>
+      <div class="spec" role="listitem"><b>12</b><span>computer laboratories supported</span></div>
+      <div class="spec" role="listitem"><b>2,000+</b><span>computers and network devices managed</span></div>
+      <div class="spec" role="listitem"><b>1,200+</b><span>students and staff served</span></div>
+      <div class="spec" role="listitem"><b>6,000+</b><span>trainees reached through digital-skills training</span></div>
+    </div>
+
+    <section id="about">
+      <p class="sec-head">About</p>
+      <h2>Infrastructure operator and technical educator</h2>
+      <div class="about-text">
+        <p>My work sits between running IT systems and teaching people to use them. I support a large institutional data center, Huawei routers, firewalls, access controllers and switches, Windows Server environments and the wider campus ICT services.</p>
+        <p>I also lead the ICT department, coordinate technical staff and computer laboratories, and contribute to the college's digital systems. A departmental customer-satisfaction result of about 92% was reported in 2018 E.C. performance reporting, and I contributed to the service and quality work behind it.</p>
+        <p>I am looking for international opportunities in IT support, network and systems administration, IT infrastructure and ICT operations.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <p class="sec-head">Experience</p>
+      <h2>Kombolcha Polytechnic College</h2>
+      <div class="role-row">
+        <div class="role-meta">
+          <h3>Instructor, Department Head, Network Administrator and QMS Auditor</h3>
+          <p class="org">Kombolcha Polytechnic College (KPC), Ethiopia</p>
+          <p class="when">November 2009 to present</p>
+        </div>
+        <ul class="bullets">
+          <li>Manage and support institutional IT infrastructure, data center operations, computer networks, servers, storage and end-user systems.</li>
+          <li>Configure, administer and troubleshoot Huawei routers, firewalls, access controllers, core switches and access switches.</li>
+          <li>Support Microsoft Windows Server environments and institutional ICT services, including hardware and software troubleshooting and preventive maintenance.</li>
+          <li>Coordinate ICT department activities, technical staff, computer laboratories and institutional technology services.</li>
+          <li>Support ISO 9001:2015 Quality Management System implementation, monitoring, documentation and auditing.</li>
+          <li>Deliver practical ICT instruction and technical training, and support staff capacity development, including Node.js and React development training.</li>
+          <li>Contribute to web application and database development using PHP and MySQL, and to the college's digital transformation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="systems">
+      <p class="sec-head">Digital projects</p>
+      <h2>Systems I helped build and improve</h2>
+      <ul class="systems">
+        <li><strong>College Website</strong><span>The college's public web presence.</span></li>
+        <li><strong>Digital Library System</strong><span>Online access to academic resources.</span></li>
+        <li><strong>Online Examination System</strong><span>Examinations delivered online.</span></li>
+        <li><strong>Online Student Registration System</strong><span>Student registration handled online.</span></li>
+        <li><strong>Inventory and Materials Management System</strong><span>Tracking of college assets and materials.</span></li>
+      </ul>
+      <p class="note">I contributed to the development, implementation and improvement of these systems. I also supported digital-skills training for more than 6,000 trainees from the college and the surrounding community.</p>
+    </section>
+
+    <section id="skills">
+      <p class="sec-head">Skills</p>
+      <h2>What I work with</h2>
+      <div class="skill-grid">
+        <div class="skill-group">
+          <h3>Infrastructure and support</h3>
+          <ul class="chips"><li>IT support</li><li>Data center operations</li><li>Windows Server</li><li>Desktop support</li><li>Hardware and software maintenance</li><li>User support</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Networking</h3>
+          <ul class="chips"><li>Huawei routing and switching</li><li>Firewalls</li><li>Access controllers</li><li>LAN / WAN</li><li>WLAN</li><li>VLAN</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Virtualization and systems</h3>
+          <ul class="chips"><li>VDI</li><li>FusionAccess</li><li>FusionCompute</li><li>Server and storage support</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Development</h3>
+          <ul class="chips"><li>PHP</li><li>MySQL</li><li>Node.js</li><li>React</li><li>HTML</li><li>Python</li><li>Java</li><li>C++</li><li>Visual Basic</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Quality and operations</h3>
+          <ul class="chips"><li>ISO 9001:2015 QMS</li><li>Audit support</li><li>Documentation</li><li>Asset and inventory management</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Leadership and training</h3>
+          <ul class="chips"><li>ICT department leadership</li><li>Technical training</li><li>Staff development</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="two-col">
+        <div>
+          <p class="sec-head">Education</p>
+          <h2>Degrees</h2>
+          <ul class="edu">
+            <li><strong>M.Sc. Information Technology, Technical Teacher Education</strong><span>Ethiopia Technical University / TVTI</span><em>2022</em></li>
+            <li><strong>MBA, Project Management and Leadership</strong><span>Leadstar College of Management and Leadership and Ashland University, USA</span><em>2015</em></li>
+            <li><strong>B.B.Ed., Information Technology</strong><span>Bahir Dar University</span><em>2008</em></li>
+          </ul>
+        </div>
+        <div>
+          <p class="sec-head">Certifications</p>
+          <h2>Professional development</h2>
+          <ul class="certs">
+            <li>AWS AI Practitioner Challenge, Udacity<small>Feb 2026</small></li>
+            <li>Cybersecurity, Asian Development Bank Institute (ADBI)</li>
+            <li>AI for Social Impact, Asian Development Bank Institute (ADBI)</li>
+            <li>Programming and AI Fundamentals, Udacity<small>Jan 2025</small></li>
+            <li>Android Developer Fundamentals, Udacity<small>Aug 2024</small></li>
+            <li>Node.js Development, Udacity</li>
+            <li>React Development, Qemer Software Technology PLC</li>
+            <li>QMS Auditing (ISO 19011:2018) and QMS Development and Implementation, Ethiopian Standards Agency</li>
+            <li>Occupational Safety and Health (OSH) Competency, Ministry of Labor and Skills</li>
+            <li>International Computer Driving Licence (ICDL)<small>Jan 2023</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" style="padding-top: clamp(24px, 5vw, 44px);">
+      <div>
+        <p class="sec-head">Contact</p>
+        <h2>Let's talk</h2>
+        <p>I am open to roles in IT support, network and systems administration, IT infrastructure and ICT operations. References are available on request.</p>
+      </div>
+      <dl>
+        <div>
+          <dt>Email</dt>
+          <dd class="copy-row">
+            <code id="email-text">teddy.bogale75@gmail.com</code>
+            <button class="copy" id="copy-email" type="button">Copy</button>
+          </dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://linkedin.com/in/tewodros-bogale-4911a8196/" target="_blank" rel="noopener">linkedin.com/in/tewodros-bogale-4911a8196</a></dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>Kombolcha, Ethiopia</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Tewodros Bogale Yimer</span>
+    <span>Kombolcha, Ethiopia</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-email');
+  var txt = document.getElementById('email-text');
+  if (!btn || !txt) return;
+  function selectText() {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(txt);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    var value = txt.textContent.trim();
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(value).then(done, function () { selectText(); btn.textContent = 'Press Ctrl+C'; });
+    } catch (e) {
+      selectText();
+      btn.textContent = 'Press Ctrl+C';
+    }
+  });
+})();
+</script>
